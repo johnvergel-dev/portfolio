@@ -1,7 +1,6 @@
 # Operator HUD — Sci‑Fi Interactive Portfolio
 
 [![CI](https://github.com/johnvergel-dev/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/johnvergel-dev/portfolio/actions/workflows/ci.yml)
-
 [![License: MIT](https://img.shields.io/badge/license-MIT-36e6ff.svg)](LICENSE)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000.svg?logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6.svg?logo=typescript&logoColor=white)
@@ -44,9 +43,9 @@ Lenis, react‑three‑fiber and Tailwind v4. 100% free stack, deploys on Vercel
 
 ## Screenshots
 
-| GITHUB.FEED (live telemetry)    | Data‑ML loadout (retinted)             |
-| ------------------------------- | -------------------------------------- |
-| ![GitHub feed](docs/github.png) | ![Data loadout](docs/loadout-data.png) |
+| GITHUB.FEED module (sample data) | Data‑ML loadout (retinted)             |
+| -------------------------------- | -------------------------------------- |
+| ![GitHub feed](docs/github.png)  | ![Data loadout](docs/loadout-data.png) |
 
 ---
 
@@ -89,17 +88,17 @@ _Public repositories (read‑only)_. No extra scopes are needed. The token is re
 ## Make it yours
 
 All content is **typed data** in `data/` — components contain zero hardcoded
-content. Search for `PLACEHOLDER` and replace.
+content. To reuse the project, replace the values in these files with your own.
 
 ### 1. Identity & links — `data/site.config.ts`
 
 ```ts
 export const siteConfig: SiteConfig = {
-  callsign: "JOHN VERGEL", // your display name (HUD callsign)  ← PLACEHOLDER
-  title: "Software Engineer", //                                ← PLACEHOLDER
-  location: "Remote · UTC−5", //                                ← PLACEHOLDER
-  githubUser: "johnvergel-dev", // live GitHub handle (must exist)
-  linkedinUrl: "https://www.linkedin.com/in/...", //            ← PLACEHOLDER
+  callsign: "YOUR NAME", // display name (HUD callsign)
+  title: "Software Engineer",
+  location: "Remote · UTC−5",
+  githubUser: "your-handle", // live GitHub handle (must exist)
+  linkedinUrl: "", // leave "" to hide the LinkedIn buttons
   email: "you@example.com",
   resumeUrl: undefined, // set a URL/PDF path to show the RESUME button
 };
@@ -171,30 +170,21 @@ npm test           # first run also: npx playwright install chromium
 
 Covers: load + loadout switch (URL + content + no console errors), live GitHub
 module against a mocked API, axe accessibility (no serious/critical violations),
-and reduced‑motion (boot skipped, reveals disabled, content reachable).
+reduced‑motion (boot skipped, reveals disabled, content reachable), and a
+legibility guard (key copy is never painted in the page's background color).
 
 ### Continuous integration
 
-A ready‑to‑use GitHub Actions workflow (lint → typecheck → build → Playwright on
-every push/PR) ships as **`docs/ci.yml.txt`**. It lives outside
-`.github/workflows/` on purpose — GitHub refuses to accept pushes that add a
-workflow file unless the token has the `workflow` scope. **To activate it:**
-
-- **GitHub web UI (easiest):** Add file → Create new file → name it
-  `.github/workflows/ci.yml` → paste the contents of `docs/ci.yml.txt` → Commit.
-  No special token scope needed.
-- **Locally:** with a `workflow`‑scoped token,
-  `mkdir -p .github/workflows && git mv docs/ci.yml.txt .github/workflows/ci.yml`,
-  then commit and push.
-
-Then uncomment the CI badge at the top of this README.
+`.github/workflows/ci.yml` runs lint → typecheck → build → Playwright on every
+push and pull request to `main`. The badge at the top of this README reflects
+the latest run.
 
 ---
 
 ## Performance
 
-Targets the brief's budget (Lighthouse mobile: Perf ≥ 90, A11y ≥ 95,
-BP/SEO ≥ 95; 60fps desktop). Key measures: animate only
+Performance budget: Lighthouse mobile Perf ≥ 90, A11y ≥ 95, BP/SEO ≥ 95, and
+60fps on desktop. Key measures: animate only
 `transform`/`opacity`/`filter`; WebGL is `dynamic`/`ssr:false` + code‑split,
 DPR‑capped (`[1, 1.75]`), and paused when the tab is hidden; touch and
 reduced‑motion get a lightweight fallback; `next/font` with `display: swap` for
