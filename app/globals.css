@@ -9,7 +9,9 @@
   --font-display: var(--font-chakra);
   --font-mono: var(--font-jetbrains);
 
-  --color-base: var(--bg);
+  /* Not "base": a `--color-base` token turns Tailwind's `text-base` size
+     utility into `color: var(--bg)`, which paints text in the page color. */
+  --color-canvas: var(--bg);
   --color-accent: var(--a);
   --color-signal: var(--signal);
   --color-txt: var(--txt);

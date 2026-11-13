@@ -47,6 +47,31 @@ test.describe("Operator HUD", () => {
       await expect(page.getByText("MODULE LOCKED")).toBeVisible();
     });
 
+    // Guards against copy that is in the DOM but painted in the page's own
+    // background color (which `toBeVisible` cannot detect).
+    test("hero tagline and repo titles are not background-colored", async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.route("**/api/github", (route) =>
+        route.fulfill({ json: githubOk }),
+      );
+      await page.goto("/");
+
+      const background = await page.evaluate(
+        () => getComputedStyle(document.body).backgroundColor,
+      );
+      const tagline = page.getByText(/Interfaces that feel alive/i);
+      const repoTitle = page
+        .locator("#github")
+        .getByRole("heading", { name: "alpha-engine" });
+
+      for (const copy of [tagline, repoTitle]) {
+        await expect(copy).toBeVisible();
+        await expect(copy).not.toHaveCSS("color", background);
+      }
+    });
+
     test("re-filters projects when switching loadouts", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.route("**/api/github", (route) =>
