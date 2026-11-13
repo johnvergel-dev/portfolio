@@ -201,7 +201,10 @@ export async function GET(): Promise<Response> {
         contributions: 0,
       },
       languages: aggregateLanguages(repos),
-      topRepos: pickTopRepos(repos),
+      // The profile-README repo (named after the user) is not a project.
+      topRepos: pickTopRepos(
+        repos.filter((r) => r.name.toLowerCase() !== user.toLowerCase()),
+      ),
       contributions: null,
       updatedAt: new Date().toISOString(),
     };

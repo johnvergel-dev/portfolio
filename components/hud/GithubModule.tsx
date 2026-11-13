@@ -157,7 +157,7 @@ export function GithubModule() {
                 {data.contributions ? (
                   <Metric
                     icon={Activity}
-                    label="COMMITS / YR"
+                    label="CONTRIB / YR"
                     value={data.totals.contributions}
                   />
                 ) : null}
