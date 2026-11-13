@@ -10,28 +10,39 @@ import { siteConfig } from "@/data/site.config";
  * bar that retires with an upward wipe (total ≤ 1.6s). It masks the first paint
  * of the above-the-fold reveals, so there is never a flash. Under reduced
  * motion it is skipped entirely (no overlay, content visible immediately).
+ * The overlay is server-rendered, so CSS hides `[data-boot]` when scripting is
+ * off or reduced motion is requested (see layout.tsx and globals.css).
  */
 export function BootSequence() {
   const reduced = usePrefersReducedMotion();
   const overlay = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const pct = useRef<HTMLSpanElement>(null);
+  // The boot plays at most once per page load, even if the motion preference
+  // flips later in the session.
+  const booted = useRef(false);
   const [done, setDone] = useState(false);
 
   useGSAP(
     () => {
+      if (booted.current) return;
       if (reduced) {
+        booted.current = true;
         setDone(true);
         return;
       }
       registerGsap();
+      const unlockScroll = () => {
+        document.body.style.overflow = "";
+      };
       document.body.style.overflow = "hidden";
 
       const counter = { v: 0 };
       const tl = gsap.timeline({
         defaults: { ease: "power2.inOut" },
         onComplete: () => {
-          document.body.style.overflow = "";
+          booted.current = true;
+          unlockScroll();
           setDone(true);
         },
       });
@@ -59,8 +70,13 @@ export function BootSequence() {
         { yPercent: -100, duration: 0.62, ease: "expoOut" },
         ">+0.08",
       );
+
+      // `reduced` reads false until hydration settles, so a reduced-motion
+      // visitor starts this timeline for a moment. Reverting on update kills
+      // it, and this cleanup releases the scroll lock straight away.
+      return unlockScroll;
     },
-    { dependencies: [reduced] },
+    { dependencies: [reduced], revertOnUpdate: true },
   );
 
   if (done) return null;
@@ -68,6 +84,7 @@ export function BootSequence() {
   return (
     <div
       ref={overlay}
+      data-boot
       aria-hidden
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-6 bg-[var(--bg)]"
     >

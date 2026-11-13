@@ -73,6 +73,10 @@ export default function RootLayout({
       className={`${chakra.variable} ${jetbrains.variable} antialiased`}
     >
       <body>
+        {/* Without JS nothing retires the boot overlay, so hide it. */}
+        <noscript>
+          <style>{`[data-boot]{display:none!important}`}</style>
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
