@@ -15,6 +15,7 @@ export const skills: Skill[] = [
   // Frontend
   { name: "Vue 3", level: 72, group: "FRONTEND", tags: ["frontend"] },
   { name: "React / Next.js", level: 66, group: "FRONTEND", tags: ["frontend"] },
+  { name: "Astro", level: 58, group: "FRONTEND", tags: ["frontend"] },
   { name: "HTML / CSS", level: 75, group: "FRONTEND", tags: ["frontend"] },
   { name: "Tailwind CSS", level: 70, group: "FRONTEND", tags: ["frontend"] },
   { name: "GSAP / Motion", level: 52, group: "FRONTEND", tags: ["frontend"] },

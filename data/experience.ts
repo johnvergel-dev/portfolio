@@ -3,8 +3,9 @@ import type { ExperienceItem } from "@/types";
 /**
  * EXPERIENCE.LOG — hand-maintained (LinkedIn has no free read API).
  *
- * ⚠️ TODO before deploying: fill the cultural-exchange org/role/dates (marked
- *    below) and confirm the freelance start date.
+ * ⚠️ TODO before deploying: confirm the freelance start date and the
+ *    graduation date. The cultural-exchange entry at the bottom stays commented
+ *    out until its org/role/dates are filled in.
  */
 export const experience: ExperienceItem[] = [
   {
@@ -28,14 +29,15 @@ export const experience: ExperienceItem[] = [
       "Self-directed builds: an offline-first mobile app (Capacitor/PWA), a WebGL portfolio, and a Python data pipeline.",
     ],
   },
-  {
-    role: "Team Member", // TODO: your exact role
-    org: "Cultural Exchange Program", // TODO: program / organization name
-    period: "Present", // TODO: dates
-    tags: ["frontend", "data", "backend"],
-    bullets: [
-      "Lead and collaborate within a multicultural team — communication, organization and reliability in a non-technical setting.",
-      "Strengths I carry into engineering: leadership, a friendly and committed attitude, and a fast, eager-to-learn mindset.",
-    ],
-  },
+  // Hidden until the real details are in. Fill the three TODOs and uncomment.
+  // {
+  //   role: "Team Member", // TODO: your exact role
+  //   org: "Cultural Exchange Program", // TODO: program / organization name
+  //   period: "Present", // TODO: dates
+  //   tags: ["frontend", "data", "backend"],
+  //   bullets: [
+  //     "Lead and collaborate within a multicultural team — communication, organization and reliability in a non-technical setting.",
+  //     "Strengths I carry into engineering: leadership, a friendly and committed attitude, and a fast, eager-to-learn mindset.",
+  //   ],
+  // },
 ];
